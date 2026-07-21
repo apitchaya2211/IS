@@ -73,8 +73,22 @@ function App() {
     }
   ]);
 
-  // States สำหรับเปลี่ยนภาษา
+  // States สำหรับเปลี่ยนภาษาและธีม
   const [language, setLanguage] = useState<'TH' | 'EN'>('TH');
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    const saved = localStorage.getItem('uni_guide_theme');
+    if (saved === 'dark' || saved === 'light') return saved;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('uni_guide_theme', theme);
+  }, [theme]);
+
+  const handleToggleTheme = () => {
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+  };
 
   // ดึงคำแปลตามภาษาปัจจุบัน
   const t = translations[language];
@@ -96,6 +110,32 @@ function App() {
         strongSubjects: transcript.strongSubjects,
         weakSubjects: transcript.weakSubjects,
         summary: transcript.summary
+      });
+    }, 2500);
+  };
+
+  // ฟังก์ชันสแกนไฟล์จริงที่อัปโหลด
+  const handleScanFile = (file: File) => {
+    const fileUrl = URL.createObjectURL(file);
+    setSelectedFile(fileUrl);
+    setIsScanning(true);
+    setScanComplete(false);
+    setStudentProfile(null);
+
+    // จำลองระยะเวลาในการวิเคราะห์ด้วย AI 2.5 วินาที
+    setTimeout(() => {
+      setIsScanning(false);
+      setScanComplete(true);
+      // สุ่มชุดข้อมูลผลการวิเคราะห์เกรดจาก mockTranscripts เพื่อนำเสนอ
+      const randomMock = mockTranscripts[Math.floor(Math.random() * mockTranscripts.length)];
+      setStudentProfile({
+        gpax: randomMock.gpax,
+        studyTrack: randomMock.studyTrack,
+        strongSubjects: randomMock.strongSubjects,
+        weakSubjects: randomMock.weakSubjects,
+        summary: language === 'TH'
+          ? `[วิเคราะห์จากไฟล์: ${file.name}] ${randomMock.summary}`
+          : `[Analyzed from: ${file.name}] ${randomMock.summary}`
       });
     }, 2500);
   };
@@ -228,7 +268,7 @@ function App() {
 
   // ดึงรายชื่อมหาวิทยาลัยที่มีอยู่ทั้งหมดเพื่อไปใช้ทำตัวกรอง
   const universitiesList = useMemo(() => {
-    return universitiesData.map((uni) => ({ id: uni.id, name: uni.name }));
+    return universitiesData.map((uni) => ({ id: uni.id, name: uni.name, englishName: uni.englishName }));
   }, []);
 
   // จัดการ History API สำหรับปุ่มย้อนกลับของ Browser
@@ -389,6 +429,8 @@ function App() {
         onChangeTab={handleChangeTab}
         language={language}
         setLanguage={setLanguage}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
         onGoHome={handleGoHome}
         t={t}
       />
@@ -407,6 +449,7 @@ function App() {
               t={t}
               mockTranscripts={mockTranscripts}
               handleScanMock={handleScanMock}
+              handleScanFile={handleScanFile}
               handleReset={handleReset}
               sidebarTab={sidebarTab}
               setSidebarTab={setSidebarTab}
@@ -442,6 +485,7 @@ function App() {
               universitiesList={universitiesList}
               handleOpenModal={handleOpenModal}
               evaluateAdmissionChance={evaluateAdmissionChanceWrapper}
+              language={language}
               t={t}
             />
           </>
@@ -463,6 +507,7 @@ function App() {
           selectedProgram={selectedProgram}
           selectedUniDetail={selectedUniDetail}
           onClose={handleCloseModal}
+          language={language}
           t={t}
         />
       )}

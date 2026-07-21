@@ -503,7 +503,7 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
         <div className="modal-overlay" style={{ display: 'flex', zIndex: 1000 }}>
           <div className="modal-content" style={{ maxWidth: '500px', padding: '0px', overflow: 'hidden' }}>
             <div className="modal-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '20px 24px' }}>
-              <h2 style={{ fontSize: '18px', fontWeight: 600, color: '#1e1b15', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <h2 style={{ fontSize: '18px', fontWeight: 600, color: 'var(--text-main)', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Sparkles size={20} color="#d97706" />
                 ตั้งค่า Google Client ID 🔑
               </h2>
@@ -517,7 +517,7 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
               </button>
             </div>
             <div className="modal-body" style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
-              <div style={{ backgroundColor: 'rgba(217, 119, 6, 0.05)', border: '1px solid rgba(217, 119, 6, 0.15)', borderRadius: '12px', padding: '16px', fontSize: '13px', color: '#1e1b15', lineHeight: '1.6' }}>
+              <div style={{ backgroundColor: 'var(--primary-bg)', border: '1px solid var(--border)', borderRadius: '12px', padding: '16px', fontSize: '13px', color: 'var(--text-main)', lineHeight: '1.6' }}>
                 <strong>ขั้นตอนการรับ Client ID:</strong>
                 <ol style={{ margin: '8px 0 0 16px', padding: 0 }}>
                   <li>ไปที่ <a href="https://console.cloud.google.com" target="_blank" rel="noopener noreferrer" style={{ color: '#d97706', textDecoration: 'underline', fontWeight: 500 }}>Google Cloud Console</a></li>

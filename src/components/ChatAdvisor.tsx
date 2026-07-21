@@ -1,3 +1,4 @@
+import { useRef, useEffect } from 'react';
 import { Sparkles, User, Send } from 'lucide-react';
 
 interface Message {
@@ -20,6 +21,12 @@ export default function ChatAdvisor({
   handleSendMessage,
   t
 }: ChatAdvisorProps) {
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages]);
+
   return (
     <div className="chat-container animate-fade-in">
       <div className="chat-header">
@@ -41,6 +48,7 @@ export default function ChatAdvisor({
             <div className="chat-bubble">{msg.content}</div>
           </div>
         ))}
+        <div ref={messagesEndRef} />
       </div>
 
       <div className="chat-input-area">

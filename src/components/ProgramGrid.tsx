@@ -12,9 +12,10 @@ interface ProgramGridProps {
   setSelectedUniId: (id: string) => void;
   selectedTrack: string;
   setSelectedTrack: (track: string) => void;
-  universitiesList: Array<{ id: string; name: string }>;
+  universitiesList: Array<{ id: string; name: string; englishName: string }>;
   handleOpenModal: (prog: Program & { university: University }) => void;
   evaluateAdmissionChance: (prog: Program) => any;
+  language: 'TH' | 'EN';
   t: Record<string, string>;
 }
 
@@ -30,6 +31,7 @@ export default function ProgramGrid({
   universitiesList,
   handleOpenModal,
   evaluateAdmissionChance,
+  language,
   t
 }: ProgramGridProps) {
   return (
@@ -93,7 +95,7 @@ export default function ProgramGrid({
           <option value="all">{t.allUni}</option>
           {universitiesList.map((uni) => (
             <option key={uni.id} value={uni.id}>
-              {uni.name}
+              {language === 'TH' ? uni.name : uni.englishName}
             </option>
           ))}
         </select>
@@ -118,13 +120,14 @@ export default function ProgramGrid({
               studentProfile={studentProfile}
               onClick={() => handleOpenModal(prog)}
               admissionChance={evaluateAdmissionChance(prog)}
+              language={language}
               t={t}
             />
           ))
         ) : (
           <div className="glass-card" style={{ padding: '40px', textAlign: 'center', color: 'var(--text-muted)' }}>
             <AlertTriangle size={36} color="var(--primary)" style={{ margin: '0 auto 12px' }} />
-            <p style={{ fontWeight: 500, fontSize: '16px', color: '#1e1b15' }}>{t.notFoundTitle}</p>
+            <p style={{ fontWeight: 500, fontSize: '16px', color: 'var(--text-main)' }}>{t.notFoundTitle}</p>
             <p style={{ fontSize: '14px', marginTop: '4px' }}>{t.notFoundDesc}</p>
           </div>
         )}

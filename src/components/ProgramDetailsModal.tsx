@@ -1,10 +1,12 @@
 import { X, BookOpen, FileText, Briefcase, ExternalLink } from 'lucide-react';
 import type { Program, University } from '../data/universities';
+import { translateStudyTrack } from '../utils/evaluation';
 
 interface ProgramDetailsModalProps {
   selectedProgram: Program;
   selectedUniDetail: University;
   onClose: () => void;
+  language: 'TH' | 'EN';
   t: Record<string, string>;
 }
 
@@ -12,6 +14,7 @@ export default function ProgramDetailsModal({
   selectedProgram,
   selectedUniDetail,
   onClose,
+  language,
   t
 }: ProgramDetailsModalProps) {
   return (
@@ -51,10 +54,10 @@ export default function ProgramDetailsModal({
               )}
             </span>
             <span className="uni-name-text" style={{ fontSize: '15px', color: 'var(--primary-hover)', fontWeight: 600 }}>
-              {selectedUniDetail.name}
+              {language === 'TH' ? selectedUniDetail.name : selectedUniDetail.englishName}
             </span>
           </div>
-          <h2 style={{ margin: '8px 0 4px', fontSize: '22px', color: '#1e1b15' }}>{selectedProgram.name}</h2>
+          <h2 style={{ margin: '8px 0 4px', fontSize: '22px', color: 'var(--text-main)' }}>{selectedProgram.name}</h2>
           <p style={{ color: 'var(--text-muted)', margin: 0, fontSize: '14px' }}>{selectedProgram.facultyName}</p>
         </div>
 
@@ -89,7 +92,7 @@ export default function ProgramDetailsModal({
             <div className="info-item">
               <div className="info-item-label">{t.admissionTracks}</div>
               <div className="info-item-value" style={{ fontSize: '13px' }}>
-                {selectedProgram.studyTracks.join(', ')}
+                {selectedProgram.studyTracks.map(track => translateStudyTrack(track, t)).join(', ')}
               </div>
             </div>
             <div className="info-item">

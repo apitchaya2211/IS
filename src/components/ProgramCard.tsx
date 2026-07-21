@@ -3,12 +3,14 @@ import { MapPin, DollarSign } from 'lucide-react';
 import type { Program, University } from '../data/universities';
 import type { StudentProfile } from '../types';
 import type { AdmissionChanceResult } from '../utils/evaluation';
+import { translateStudyTrack } from '../utils/evaluation';
 
 interface ProgramCardProps {
   prog: Program & { university: University };
   studentProfile: StudentProfile | null;
   onClick: () => void;
   admissionChance: AdmissionChanceResult;
+  language: 'TH' | 'EN';
   t: Record<string, string>;
 }
 
@@ -17,6 +19,7 @@ export default function ProgramCard({
   studentProfile,
   onClick,
   admissionChance,
+  language,
   t
 }: ProgramCardProps) {
   return (
@@ -53,7 +56,7 @@ export default function ProgramCard({
               )}
             </span>
             <span className="uni-name-text">
-              {prog.university.name} • {prog.university.location}
+              {language === 'TH' ? prog.university.name : prog.university.englishName} • {prog.university.location}
             </span>
           </div>
           <h3 className="program-name">{prog.name}</h3>
@@ -113,7 +116,7 @@ export default function ProgramCard({
         <div className="tag-list">
           {prog.studyTracks.map((track, idx) => (
             <span key={idx} className="tag-pill">
-              {track}
+              {translateStudyTrack(track, t)}
             </span>
           ))}
         </div>

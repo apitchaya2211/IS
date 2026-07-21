@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useState, useRef } from 'react';
 import { Sparkles, Upload, FileText, RefreshCw, CheckCircle2 } from 'lucide-react';
 import type { StudentProfile } from '../types';
+import { translateStudyTrack } from '../utils/evaluation';
 
 interface SidebarProps {
   studentProfile: StudentProfile | null;
@@ -19,6 +20,7 @@ interface SidebarProps {
     imgUrl: string;
   }>;
   handleScanMock: (transcript: any) => void;
+  handleScanFile: (file: File) => void;
   handleReset: () => void;
   sidebarTab: 'scan' | 'manual';
   setSidebarTab: (tab: 'scan' | 'manual') => void;
@@ -50,6 +52,7 @@ export default function Sidebar({
   t,
   mockTranscripts,
   handleScanMock,
+  handleScanFile,
   handleReset,
   sidebarTab,
   setSidebarTab,
@@ -71,6 +74,38 @@ export default function Sidebar({
   handleStartEdit,
   handleSaveEdit
 }: SidebarProps) {
+  const [isDragActive, setIsDragActive] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleDrag = (e: React.DragEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.type === "dragenter" || e.type === "dragover") {
+      setIsDragActive(true);
+    } else if (e.type === "dragleave") {
+      setIsDragActive(false);
+    }
+  };
+
+  const handleDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragActive(false);
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+      handleScanFile(e.dataTransfer.files[0]);
+    }
+  };
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      handleScanFile(e.target.files[0]);
+    }
+  };
+
+  const onUploadClick = () => {
+    fileInputRef.current?.click();
+  };
+
   return (
     <section className="sidebar">
       {/* การ์ดสแกนใบเกรด */}
@@ -147,7 +182,21 @@ export default function Sidebar({
         {sidebarTab === 'scan' ? (
           <>
             {!selectedFile ? (
-              <div className="upload-zone" onClick={() => handleScanMock(mockTranscripts[0])}>
+              <div 
+                className={`upload-zone ${isDragActive ? 'active' : ''}`}
+                onClick={onUploadClick}
+                onDragEnter={handleDrag}
+                onDragOver={handleDrag}
+                onDragLeave={handleDrag}
+                onDrop={handleDrop}
+              >
+                <input
+                  type="file"
+                  ref={fileInputRef}
+                  onChange={handleFileChange}
+                  style={{ display: 'none' }}
+                  accept="image/*,application/pdf"
+                />
                 <div className="upload-icon-container">
                   <Upload size={28} />
                 </div>
@@ -375,7 +424,7 @@ export default function Sidebar({
               </div>
               <div className="profile-stat">
                 <span className="stat-label">{t.studyTrack}</span>
-                <span className="stat-value">{studentProfile.studyTrack}</span>
+                <span className="stat-value">{translateStudyTrack(studentProfile.studyTrack, t)}</span>
               </div>
               <div className="profile-stat" style={{ flexDirection: 'column', gap: '6px', borderBottom: 'none' }}>
                 <span className="stat-label">{t.strongSubjects}</span>

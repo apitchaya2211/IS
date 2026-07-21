@@ -80,3 +80,13 @@ export const evaluateAdmissionChance = (
     };
   }
 };
+
+export const translateStudyTrack = (track: string, t: Record<string, string>): string => {
+  if (track === 'วิทย์-คณิต') return t.trackSciMath || track;
+  if (track === 'ศิลป์-คำนวณ') return t.trackArtMath || track;
+  if (track === 'ศิลป์-ภาษา') return t.trackArtLang || track;
+  if (track === 'ปวช.สายช่าง') return t.trackVocational || track;
+  if (track === 'ทุกแผนการเรียน') return t.allTracks || track;
+  if (track === 'อื่น ๆ') return t.filterOtherTracks || track;
+  return track;
+};

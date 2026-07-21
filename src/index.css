@@ -33,10 +33,29 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+[data-theme='dark'] {
+  --primary: #f59e0b; /* Amber yellow for dark mode */
+  --primary-hover: #d97706;
+  --primary-light: #451a03;
+  --primary-bg: #1e1b16;
+  --accent: #fbbf24;
+  --accent-light: rgba(251, 191, 36, 0.15);
+  --bg-main: #12110e;
+  --bg-card: #1c1a16;
+  --text-main: #f4ede2;
+  --text-muted: #a39988;
+  --border: #332f28;
+  --border-focus: #fbbf24;
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.7);
+}
+
 body {
   margin: 0;
   background-color: var(--bg-main);
   color: var(--text-main);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 * {
@@ -54,7 +73,7 @@ body {
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   font-weight: 500;
-  color: #1e1b15;
+  color: var(--text-main);
   margin-top: 0;
   letter-spacing: -0.01em;
 }
